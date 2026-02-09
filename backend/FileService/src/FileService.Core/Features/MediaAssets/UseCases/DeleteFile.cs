@@ -26,7 +26,8 @@ public sealed class DeleteFileEndpoint : IEndpoint
             [AsParameters] DeleteFileRequest request,
             [FromServices] DeleteFileHandler handler,
             CancellationToken cancellationToken) =>
-            await handler.Handle(new DeleteFileCommand(request), cancellationToken));
+            await handler.Handle(new DeleteFileCommand(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

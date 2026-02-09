@@ -26,7 +26,8 @@ public sealed class UploadFileEndpoint : IEndpoint
             [FromForm] UploadFileRequest request,
             [FromServices] UploadFileHandler handler,
             CancellationToken cancellationToken) =>
-            await handler.Handle(new UploadFileCommand(request), cancellationToken));
+            await handler.Handle(new UploadFileCommand(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

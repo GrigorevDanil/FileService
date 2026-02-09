@@ -23,7 +23,8 @@ public class GetDownloadUrlsEndpoint : IEndpoint
                 [AsParameters] GetDownloadUrlsRequest request,
                 [FromServices] GetDownloadUrlsHandler handler,
                 CancellationToken cancellationToken) =>
-            await handler.Handle(new GetDownloadUrlsQuery(request), cancellationToken));
+            await handler.Handle(new GetDownloadUrlsQuery(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

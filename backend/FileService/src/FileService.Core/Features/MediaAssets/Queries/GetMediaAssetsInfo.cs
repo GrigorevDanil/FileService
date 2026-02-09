@@ -21,7 +21,8 @@ public sealed class GetMediaAssetsInfoEndpoint : IEndpoint
                 [FromQuery] Guid[] mediaAssetIds,
                 [FromServices] GetMediaAssetsInfoHandler handler,
                 CancellationToken cancellationToken) =>
-            await handler.Handle(new GetMediaAssetsInfoQuery(mediaAssetIds), cancellationToken));
+            await handler.Handle(new GetMediaAssetsInfoQuery(mediaAssetIds), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

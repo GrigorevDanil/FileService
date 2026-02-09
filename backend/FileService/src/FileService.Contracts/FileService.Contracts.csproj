@@ -1,8 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-  </PropertyGroup>
-
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App"/>
   </ItemGroup>
@@ -15,7 +11,7 @@
 
   <PropertyGroup>
     <PackageId>FileService.Communication</PackageId>
-    <Version>0.0.2</Version>
+    <Version>0.0.3</Version>
     <Authors>GrigorevDanil</Authors>
     <Company>GrigorevDanil</Company>
     <PackageDescription>Communication</PackageDescription>

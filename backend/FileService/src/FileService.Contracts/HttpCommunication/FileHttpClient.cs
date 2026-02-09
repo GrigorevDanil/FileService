@@ -55,4 +55,22 @@ internal sealed class FileHttpClient: IFileCommunicationService
             return GeneralErrors.Failure(ex.Message).ToErrors();
         }
     }
+
+    public async Task<Result<bool, Errors>> CheckMediaAssetExists(
+        Guid mediaAssetId,
+        CancellationToken cancellationToken = new CancellationToken())
+    {
+        try
+        {
+            HttpResponseMessage response = await _httpClient.GetAsync("api/files/" + mediaAssetId + "/exists", cancellationToken);
+
+            return await response.HandleResponseAsync<bool>(cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error checking the existence of a media asset with id {MediaAssetId}", mediaAssetId);
+
+            return GeneralErrors.Failure(ex.Message).ToErrors();
+        }
+    }
 }

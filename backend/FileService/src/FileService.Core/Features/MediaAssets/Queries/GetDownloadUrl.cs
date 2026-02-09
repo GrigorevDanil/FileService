@@ -24,7 +24,8 @@ public sealed class GetDownloadUrlEndpoint : IEndpoint
                 [AsParameters] GetDownloadUrlRequest request,
                 [FromServices] GetDownloadUrlHandler handler,
                 CancellationToken cancellationToken) =>
-            await handler.Handle(new GetDownloadUrlQuery(request), cancellationToken));
+            await handler.Handle(new GetDownloadUrlQuery(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

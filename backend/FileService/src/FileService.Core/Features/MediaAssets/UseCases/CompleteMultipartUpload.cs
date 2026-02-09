@@ -22,7 +22,8 @@ public sealed class CompleteMultipartUploadEndpoint : IEndpoint
                 [FromBody] CompleteMultipartUploadRequest request,
                 [FromServices] CompleteMultipartUploadHandler handler,
                 CancellationToken cancellationToken) =>
-            await handler.Handle(new CompleteMultipartUploadCommand(request), cancellationToken));
+            await handler.Handle(new CompleteMultipartUploadCommand(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

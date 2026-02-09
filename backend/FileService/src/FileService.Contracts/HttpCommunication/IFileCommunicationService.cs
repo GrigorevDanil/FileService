@@ -13,4 +13,8 @@ public interface IFileCommunicationService
     Task<Result<IEnumerable<MediaAssetDto>, Errors>> GetMediaAssets(
         Guid[] mediaAssetIds,
         CancellationToken cancellationToken = new CancellationToken());
+
+    Task<Result<bool, Errors>> CheckMediaAssetExists(
+        Guid mediaAssetId,
+        CancellationToken cancellationToken = new CancellationToken());
 }
