@@ -24,7 +24,7 @@ internal sealed class FileHttpClient: IFileCommunicationService
     {
         try
         {
-            HttpResponseMessage response = await _httpClient.GetAsync($"api/files/{mediaAssetId}", cancellationToken);
+            HttpResponseMessage response = await _httpClient.GetAsync($"api/v1/files/{mediaAssetId}", cancellationToken);
 
             return await response.HandleResponseAsync<MediaAssetDto>(cancellationToken);
         }
@@ -44,13 +44,31 @@ internal sealed class FileHttpClient: IFileCommunicationService
         {
             GetMediaAssetsInfoRequest request = new(mediaAssetIds);
 
-            HttpResponseMessage response = await _httpClient.GetAsync("api/files/batch", request, cancellationToken);
+            HttpResponseMessage response = await _httpClient.GetAsync("api/v1/files/batch", request, cancellationToken);
 
             return (await response.HandleResponseAsync<IEnumerable<MediaAssetDto>>(cancellationToken))!;
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error getting media assets for mediaAsset by ids {MediaAssetIds}", string.Join(", ", mediaAssetIds));
+
+            return GeneralErrors.Failure(ex.Message).ToErrors();
+        }
+    }
+
+    public async Task<Result<bool, Errors>> CheckMediaAssetExists(
+        Guid mediaAssetId,
+        CancellationToken cancellationToken = new CancellationToken())
+    {
+        try
+        {
+            HttpResponseMessage response = await _httpClient.GetAsync("api/v1/files/" + mediaAssetId + "/exists", cancellationToken);
+
+            return await response.HandleResponseAsync<bool>(cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error checking the existence of a media asset with id {MediaAssetId}", mediaAssetId);
 
             return GeneralErrors.Failure(ex.Message).ToErrors();
         }

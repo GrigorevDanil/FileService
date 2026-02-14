@@ -4,6 +4,10 @@ public record S3Options
 {
     public string Endpoint { get; init; } = string.Empty;
 
+    public string ExternalEndpoint { get; init; } = string.Empty;
+
+    public bool UseExternalEndpoint { get; init; } = true;
+
     public string AccessKey { get; init; } = string.Empty;
 
     public string SecretKey { get; init; } = string.Empty;

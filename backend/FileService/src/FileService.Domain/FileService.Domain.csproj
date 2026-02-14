@@ -1,7 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="sharedservice.sharedkernel" />
   </ItemGroup>

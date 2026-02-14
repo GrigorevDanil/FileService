@@ -25,7 +25,8 @@ public sealed class GetUploadUrlEndpoint : IEndpoint
                 [FromBody] GetUploadUrlRequest request,
                 [FromServices] GetUploadUrlHandler handler,
                 CancellationToken cancellationToken) =>
-            await handler.Handle(new GetUploadUrlCommand(request), cancellationToken));
+            await handler.Handle(new GetUploadUrlCommand(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

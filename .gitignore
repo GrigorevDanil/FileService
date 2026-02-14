@@ -3,6 +3,10 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+*.env
+
+nuget.config
+
 # dotenv files
 .env
 

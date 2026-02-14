@@ -22,7 +22,8 @@ public class AbortMultipartUploadEndpoint : IEndpoint
                 [FromBody] AbortMultipartUploadRequest request,
                 [FromServices] AbortMultipartUploadHandler handler,
                 CancellationToken cancellationToken) =>
-            await handler.Handle(new AbortMultipartUploadCommand(request), cancellationToken));
+            await handler.Handle(new AbortMultipartUploadCommand(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

@@ -1,4 +1,6 @@
 ﻿using System.Reflection;
+using Asp.Versioning;
+using Asp.Versioning.Builder;
 using FileService.Core;
 using FileService.Infrastructure.Postgres;
 using FileService.Infrastructure.S3;
@@ -8,6 +10,7 @@ using SharedService.Framework.Endpoints;
 using SharedService.Framework.Logging;
 using SharedService.Framework.Middlewares;
 using SharedService.Framework.Swagger;
+using SharedService.Framework.Versioning;
 
 namespace FileService.Web;
 
@@ -15,12 +18,21 @@ public static class Registration
 {
     public static async Task<IApplicationBuilder> Configure(this WebApplication app)
     {
+        app.UseCors(builder =>
+        {
+            builder.WithOrigins("http://localhost:3000", "http://localhost", "http://gateway")
+                .AllowCredentials()
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+
         app.UseExceptionMiddleware();
         app.UseRequestCorrelationId();
         app.UseSerilogRequestLogging();
 
-        app.UseSwagger();
-        app.UseSwaggerUI();
+        app.MapOpenApi();
+
+        app.UseCustomSwaggerUI();
 
         if (app.Environment.IsDevelopment())
         {
@@ -29,7 +41,11 @@ public static class Registration
             await scope.UseAutoMigrateAsync();
         }
 
-        RouteGroupBuilder apiGroup = app.MapGroup("/api").DisableAntiforgery();
+        ApiVersionSet versionSet = app.NewApiVersionSet()
+            .HasApiVersion(new ApiVersion(1))
+            .Build();
+
+        RouteGroupBuilder apiGroup = app.MapGroup("api/v{version:apiVersion}").WithApiVersionSet(versionSet).DisableAntiforgery();
 
         app.MapEndpoints(apiGroup);
 
@@ -38,10 +54,14 @@ public static class Registration
 
     public static IServiceCollection AddConfiguration(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddControllers();
+
         services
+            .AddCors()
+            .AddVersioning()
             .AddOpenApi()
             .AddSerilogLogging(configuration, "FileService")
-            .AddCustomSwagger(configuration)
+            .AddCustomOpenApi(configuration)
             .AddCore()
             .AddInfrastructurePostgres(configuration)
             .AddInfrastructureS3(configuration)

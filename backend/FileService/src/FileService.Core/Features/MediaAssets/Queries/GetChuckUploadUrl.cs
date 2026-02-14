@@ -26,7 +26,8 @@ public sealed class GetChuckUploadUrlEndpoint : IEndpoint
                 [AsParameters] GetChuckUploadUrlRequest request,
                 [FromServices] GetChuckUploadUrlHandler handler,
                 CancellationToken cancellationToken) =>
-            await handler.Handle(new GetChuckUploadUrlQuery(request), cancellationToken));
+            await handler.Handle(new GetChuckUploadUrlQuery(request), cancellationToken))
+            .MapToApiVersion(1);
     }
 }
 

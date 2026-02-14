@@ -21,15 +21,13 @@ namespace FileService.IntegrationTests.Infrastructure;
 
 public class FileServiceTestsWebFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _dbContainer = new PostgreSqlBuilder()
-        .WithImage("postgres")
+    private readonly PostgreSqlContainer _dbContainer = new PostgreSqlBuilder("postgres")
         .WithDatabase("file_service_db_tests")
         .WithUsername("admin")
         .WithPassword("admin")
         .Build();
 
-    private readonly MinioContainer _minioContainer = new MinioBuilder()
-        .WithImage("minio/minio")
+    private readonly MinioContainer _minioContainer = new MinioBuilder("minio/minio")
         .WithUsername("admin")
         .WithPassword("adminadmin")
         .Build();
