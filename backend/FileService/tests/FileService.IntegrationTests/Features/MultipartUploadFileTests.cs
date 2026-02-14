@@ -156,7 +156,7 @@ public class MultipartUploadFileTests : FileServiceBaseTests
     {
         AbortMultipartUploadRequest request = new(startResponse.MediaAssetId, startResponse.UploadId);
 
-        HttpResponseMessage abortResponse = await AppHttpClient.PostAsJsonAsync("/api/files/multipart/abort", request, cancellationToken);
+        HttpResponseMessage abortResponse = await AppHttpClient.PostAsJsonAsync("/api/v1/files/multipart/abort", request, cancellationToken);
 
         return await abortResponse.HandleResponseAsync(cancellationToken);
     }
@@ -165,7 +165,7 @@ public class MultipartUploadFileTests : FileServiceBaseTests
     {
         GetChuckUploadUrlRequest request = new(startResponse.MediaAssetId, startResponse.UploadId, partNumber);
 
-        HttpResponseMessage getChunkUploadUrlResponse = await AppHttpClient.GetAsync("/api/files/multipart/url", request, cancellationToken);
+        HttpResponseMessage getChunkUploadUrlResponse = await AppHttpClient.GetAsync("/api/v1/files/multipart/url", request, cancellationToken);
 
         return (await getChunkUploadUrlResponse.HandleResponseAsync<string>(cancellationToken))!;
     }
@@ -182,7 +182,7 @@ public class MultipartUploadFileTests : FileServiceBaseTests
             Guid.NewGuid());
 
         // act
-        HttpResponseMessage startMultipartResponse = await AppHttpClient.PostAsJsonAsync("/api/files/multipart/start", request, cancellationToken);
+        HttpResponseMessage startMultipartResponse = await AppHttpClient.PostAsJsonAsync("/api/v1/files/multipart/start", request, cancellationToken);
 
         Result<StartMultipartUploadResponse?, Errors> startMultipartResult = await startMultipartResponse.HandleResponseAsync<StartMultipartUploadResponse>(cancellationToken);
 
@@ -213,7 +213,7 @@ public class MultipartUploadFileTests : FileServiceBaseTests
             startResponse.UploadId,
             parts);
 
-        HttpResponseMessage startMultipartResponse = await AppHttpClient.PostAsJsonAsync("/api/files/multipart/complete", request, cancellationToken);
+        HttpResponseMessage startMultipartResponse = await AppHttpClient.PostAsJsonAsync("/api/v1/files/multipart/complete", request, cancellationToken);
 
         return await startMultipartResponse.HandleResponseAsync(cancellationToken);
     }

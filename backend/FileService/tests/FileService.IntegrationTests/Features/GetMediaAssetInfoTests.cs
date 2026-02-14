@@ -124,7 +124,7 @@ public class GetMediaAssetInfoTests : FileServiceBaseTests
 
     private async Task<Result<MediaAssetDto?, Errors>> GetMediaAssetInfo(Guid mediaAssetId, CancellationToken cancellationToken = default)
     {
-        HttpResponseMessage getMediaAssetResponse = await AppHttpClient.GetAsync("/api/files/" + mediaAssetId, cancellationToken);
+        HttpResponseMessage getMediaAssetResponse = await AppHttpClient.GetAsync("/api/v1/files/" + mediaAssetId, cancellationToken);
 
         return await getMediaAssetResponse.HandleResponseAsync<MediaAssetDto>(cancellationToken);
     }
@@ -133,7 +133,7 @@ public class GetMediaAssetInfoTests : FileServiceBaseTests
     {
         GetMediaAssetsInfoQuery query = new(mediaAssetIds);
 
-        HttpResponseMessage getMediaAssetResponse = await AppHttpClient.GetAsync("/api/files/batch", query, cancellationToken);
+        HttpResponseMessage getMediaAssetResponse = await AppHttpClient.GetAsync("/api/v1/files/batch", query, cancellationToken);
 
         return (await getMediaAssetResponse.HandleResponseAsync<IEnumerable<MediaAssetDto>>(cancellationToken))!;
     }

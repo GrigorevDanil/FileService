@@ -80,7 +80,7 @@ public class GetDownloadUrlTests : FileServiceBaseTests
     {
         GetDownloadUrlRequest request = new(key.FullPath);
 
-        HttpResponseMessage getDownloadUrlResponse = await AppHttpClient.GetAsync("/api/files/download/url", request, cancellationToken);
+        HttpResponseMessage getDownloadUrlResponse = await AppHttpClient.GetAsync("/api/v1/files/download/url", request, cancellationToken);
 
         return (await getDownloadUrlResponse.HandleResponseAsync<string>(cancellationToken))!;
     }
@@ -89,7 +89,7 @@ public class GetDownloadUrlTests : FileServiceBaseTests
     {
         GetDownloadUrlsRequest request = new(keys.Select(x => x.FullPath).ToArray());
 
-        HttpResponseMessage getDownloadUrlResponse = await AppHttpClient.GetAsync("/api/files/download/urls", request, cancellationToken);
+        HttpResponseMessage getDownloadUrlResponse = await AppHttpClient.GetAsync("/api/v1/files/download/urls", request, cancellationToken);
 
         return (await getDownloadUrlResponse.HandleResponseAsync<string[]>(cancellationToken))!;
     }

@@ -24,7 +24,7 @@ internal sealed class FileHttpClient: IFileCommunicationService
     {
         try
         {
-            HttpResponseMessage response = await _httpClient.GetAsync($"api/files/{mediaAssetId}", cancellationToken);
+            HttpResponseMessage response = await _httpClient.GetAsync($"api/v1/files/{mediaAssetId}", cancellationToken);
 
             return await response.HandleResponseAsync<MediaAssetDto>(cancellationToken);
         }
@@ -44,7 +44,7 @@ internal sealed class FileHttpClient: IFileCommunicationService
         {
             GetMediaAssetsInfoRequest request = new(mediaAssetIds);
 
-            HttpResponseMessage response = await _httpClient.GetAsync("api/files/batch", request, cancellationToken);
+            HttpResponseMessage response = await _httpClient.GetAsync("api/v1/files/batch", request, cancellationToken);
 
             return (await response.HandleResponseAsync<IEnumerable<MediaAssetDto>>(cancellationToken))!;
         }
@@ -62,7 +62,7 @@ internal sealed class FileHttpClient: IFileCommunicationService
     {
         try
         {
-            HttpResponseMessage response = await _httpClient.GetAsync("api/files/" + mediaAssetId + "/exists", cancellationToken);
+            HttpResponseMessage response = await _httpClient.GetAsync("api/v1/files/" + mediaAssetId + "/exists", cancellationToken);
 
             return await response.HandleResponseAsync<bool>(cancellationToken);
         }

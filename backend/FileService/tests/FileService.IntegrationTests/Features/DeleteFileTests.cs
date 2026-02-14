@@ -48,7 +48,7 @@ public class DeleteFileTests : FileServiceBaseTests
 
         await ExecuteInS3Client(async s3Client =>
         {
-            AmazonS3Exception ex = await Assert.ThrowsAsync<AmazonS3Exception>(async () =>
+            AmazonS3Exception ex = await Assert.ThrowsAnyAsync<AmazonS3Exception>(async () =>
             {
                 await s3Client.GetObjectAsync(
                     videoAsset.RawKey.Location,
@@ -66,7 +66,7 @@ public class DeleteFileTests : FileServiceBaseTests
     {
         DeleteFileRequest request = new(key.FullPath);
 
-        HttpResponseMessage deleteFileResponse = await AppHttpClient.DeleteAsync("/api/files/delete", request, cancellationToken);
+        HttpResponseMessage deleteFileResponse = await AppHttpClient.DeleteAsync("/api/v1/files/delete", request, cancellationToken);
 
         return await deleteFileResponse.HandleResponseAsync<Guid>(cancellationToken);
     }

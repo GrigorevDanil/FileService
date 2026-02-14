@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/SolutionItems/">
     <File Path="../../docker-compose.yml" />
+    <File Path="../.editorconfig" />
     <File Path="../Directory.Packages.props" />
     <File Path=".dockerignore" />
     <File Path="Directory.Build.props" />

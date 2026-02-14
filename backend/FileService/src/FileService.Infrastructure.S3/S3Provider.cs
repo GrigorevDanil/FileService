@@ -5,7 +5,6 @@ using FileService.Contracts.MediaAssets.Dtos;
 using FileService.Core;
 using FileService.Core.Models;
 using FileService.Domain.MediaAssets.ValueObjects;
-using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SharedService.SharedKernel;
@@ -64,7 +63,12 @@ public class S3Provider : IS3Provider, IDisposable
 
         try
         {
-            return new ChunkUploadUrl(partNumber, await _s3Client.GetPreSignedURLAsync(request));
+            string presignedUrl = await _s3Client.GetPreSignedURLAsync(request);
+
+            if (_s3Options.UseExternalEndpoint)
+                presignedUrl = ReplaceEndpoint(presignedUrl);
+
+            return new ChunkUploadUrl(partNumber, presignedUrl);
         }
         catch (Exception ex)
         {
@@ -73,7 +77,9 @@ public class S3Provider : IS3Provider, IDisposable
         }
     }
 
-    public async Task<Result<IReadOnlyList<ChunkUploadUrl>, Errors>> GenerateAllChunkUploadUrl(StorageKey key, string uploadId,
+    public async Task<Result<IReadOnlyList<ChunkUploadUrl>, Errors>> GenerateAllChunkUploadUrl(
+        StorageKey key,
+        string uploadId,
         int totalChunks,
         CancellationToken cancellationToken = default)
     {
@@ -252,7 +258,12 @@ public class S3Provider : IS3Provider, IDisposable
 
         try
         {
-            return await _s3Client.GetPreSignedURLAsync(request);
+            string? presignedUrl = await _s3Client.GetPreSignedURLAsync(request);
+
+            if (_s3Options.UseExternalEndpoint)
+                presignedUrl = ReplaceEndpoint(presignedUrl);
+
+            return presignedUrl;
         }
         catch (Exception ex)
         {
@@ -274,7 +285,12 @@ public class S3Provider : IS3Provider, IDisposable
 
         try
         {
-            return await _s3Client.GetPreSignedURLAsync(request);
+            string? presignedUrl = await _s3Client.GetPreSignedURLAsync(request);
+
+            if (_s3Options.UseExternalEndpoint)
+                presignedUrl = ReplaceEndpoint(presignedUrl);
+
+            return presignedUrl;
         }
         catch (Exception ex)
         {
@@ -302,7 +318,12 @@ public class S3Provider : IS3Provider, IDisposable
 
             try
             {
-                return Result.Success<MediaUrl, Error>(new MediaUrl(key, await _s3Client.GetPreSignedURLAsync(request)));
+                string? presignedUrl = await _s3Client.GetPreSignedURLAsync(request);
+
+                if (_s3Options.UseExternalEndpoint)
+                    presignedUrl = ReplaceEndpoint(presignedUrl);
+
+                return Result.Success<MediaUrl, Error>(new MediaUrl(key, presignedUrl));
             }
             catch (Exception ex)
             {
@@ -333,4 +354,7 @@ public class S3Provider : IS3Provider, IDisposable
         _requestsSemaphore.Release();
         _requestsSemaphore.Dispose();
     }
+
+    private string ReplaceEndpoint(string presignedUrl)
+        => presignedUrl.Replace(_s3Options.Endpoint, _s3Options.ExternalEndpoint, StringComparison.OrdinalIgnoreCase);
 }
